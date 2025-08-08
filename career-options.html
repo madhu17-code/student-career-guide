@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career Options</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div>
+          <h1 id="branch-title">Career Options</h1>
+          <p>Select a career to see required skills</p>
+        </div>
+        <div class="profile-icon" onclick="goToProfile()">
+          👤
+        </div>
+      </div>
+    </header>
+
+    <div id="career-grid" class="career-grid">
+      <!-- Careers will be loaded dynamically -->
+    </div>
+
+    <div class="navigation">
+      <a href="branch-selection.html" class="btn-secondary">Back to Branch Selection</a>
+    </div>
+  </div>
+
+  <script>
+    // Career data for each branch
+    const careerData = {
+      cse: [
+        {
+          title: "Software Developer",
+          description: "Build applications and software solutions",
+          skills: ["Programming", "Data Structures & Algorithms", "Web Development", "Database Management", "Version Control"]
+        },
+        {
+          title: "Data Scientist",
+          description: "Analyze data and build ML models",
+          skills: ["Python", "Machine Learning", "Statistics", "Data Visualization", "SQL", "Deep Learning"]
+        },
+        {
+          title: "Web Developer",
+          description: "Create websites and web applications",
+          skills: ["HTML/CSS", "JavaScript", "React/Angular", "Node.js", "REST APIs", "Responsive Design"]
+        },
+        {
+          title: "DevOps Engineer",
+          description: "Manage infrastructure and deployment",
+          skills: ["Linux", "Docker", "Kubernetes", "CI/CD", "Cloud Platforms", "Scripting"]
+        }
+      ],
+      ece: [
+        {
+          title: "Embedded Engineer",
+          description: "Design embedded systems and IoT devices",
+          skills: ["C Programming", "Microcontrollers", "RTOS", "Hardware Design", "PCB Design", "Communication Protocols"]
+        },
+        {
+          title: "VLSI Engineer",
+          description: "Design integrated circuits and chips",
+          skills: ["Verilog", "Digital Design", "Physical Design", "EDA Tools", "Semiconductor Physics", "Layout Design"]
+        },
+        {
+          title: "Communication Engineer",
+          description: "Work on wireless and network systems",
+          skills: ["Signal Processing", "Digital Communication", "Antenna Design", "Network Protocols", "RF Design", "5G/6G"]
+        },
+        {
+          title: "IoT Engineer",
+          description: "Build connected devices and systems",
+          skills: ["Embedded Systems", "Wireless Protocols", "Cloud Integration", "Sensor Networks", "Security", "Data Analytics"]
+        }
+      ],
+      mech: [
+        {
+          title: "Mechanical Design Engineer",
+          description: "Design mechanical systems and components",
+          skills: ["CAD/CAM", "SolidWorks", "Finite Element Analysis", "Material Science", "Manufacturing Processes", "3D Modeling"]
+        },
+        {
+          title: "Robotics Engineer",
+          description: "Design and program robotic systems",
+          skills: ["Robotics", "Control Systems", "Programming", "Electronics", "Sensors", "Automation"]
+        },
+        {
+          title: "Manufacturing Engineer",
+          description: "Optimize production processes",
+          skills: ["Lean Manufacturing", "Six Sigma", "Quality Control", "Process Optimization", "Supply Chain", "Industrial Engineering"]
+        },
+        {
+          title: "Automotive Engineer",
+          description: "Design vehicles and automotive systems",
+          skills: ["Vehicle Dynamics", "Engine Design", "Thermal Systems", "Safety Systems", "Aerodynamics", "Hybrid/Electric Vehicles"]
+        }
+      ],
+      civil: [
+        {
+          title: "Structural Engineer",
+          description: "Design buildings and infrastructure",
+          skills: ["Structural Analysis", "Concrete Design", "Steel Design", "Foundation Engineering", "Seismic Design", "Building Codes"]
+        },
+        {
+          title: "Transportation Engineer",
+          description: "Design roads, bridges, and transportation systems",
+          skills: ["Highway Design", "Traffic Engineering", "Bridge Design", "Transportation Planning", "Pavement Design", "GIS"]
+        },
+        {
+          title: "Environmental Engineer",
+          description: "Address environmental challenges in construction",
+          skills: ["Environmental Impact Assessment", "Water Treatment", "Waste Management", "Sustainability", "Environmental Regulations", "Green Building"]
+        },
+        {
+          title: "Construction Manager",
+          description: "Manage construction projects and teams",
+          skills: ["Project Management", "Cost Estimation", "Scheduling", "Quality Control", "Safety Management", "Contract Management"]
+        }
+      ],
+      eee: [
+        {
+          title: "Power Systems Engineer",
+          description: "Design and maintain electrical power systems",
+          skills: ["Power Generation", "Transmission & Distribution", "Power Electronics", "Renewable Energy", "Grid Systems", "Electrical Safety"]
+        },
+        {
+          title: "Control Systems Engineer",
+          description: "Design automation and control systems",
+          skills: ["Control Theory", "PLC Programming", "SCADA Systems", "PID Controllers", "Industrial Automation", "Instrumentation"]
+        },
+        {
+          title: "Renewable Energy Engineer",
+          description: "Design solar, wind, and other renewable systems",
+          skills: ["Solar Energy", "Wind Energy", "Energy Storage", "Grid Integration", "Energy Policy", "Sustainability"]
+        },
+        {
+          title: "Electrical Design Engineer",
+          description: "Design electrical systems for buildings and industries",
+          skills: ["Electrical Design", "Lighting Systems", "Electrical Codes", "Load Calculations", "Switchgear", "Protection Systems"]
+        }
+      ]
+    };
+
+    function loadCareers() {
+      const selectedBranch = sessionStorage.getItem('selectedBranch');
+      if (!selectedBranch) {
+        window.location.href = 'branch-selection.html';
+        return;
+      }
+
+      const branchNames = {
+        'cse': 'Computer Science (CSE)',
+        'ece': 'Electronics (ECE)',
+        'mech': 'Mechanical (MECH)',
+        'civil': 'Civil (CIVIL)',
+        'eee': 'Electrical (EEE)'
+      };
+      const branchName = branchNames[selectedBranch];
+      document.getElementById('branch-title').textContent = `${branchName} - Career Options`;
+
+      const careerGrid = document.getElementById('career-grid');
+      const careers = careerData[selectedBranch];
+
+      careerGrid.innerHTML = '';
+      careers.forEach((career, index) => {
+        const careerCard = document.createElement('div');
+        careerCard.className = 'career-card';
+        careerCard.onclick = () => selectCareer(index);
+        careerCard.innerHTML = `
+          <h3>${career.title}</h3>
+          <p>${career.description}</p>
+          <div class="career-icon">🚀</div>
+        `;
+        careerGrid.appendChild(careerCard);
+      });
+    }
+
+    function selectCareer(careerIndex) {
+      const selectedBranch = sessionStorage.getItem('selectedBranch');
+      sessionStorage.setItem('selectedCareer', careerIndex);
+      window.location.href = 'skills.html';
+    }
+
+    function goToProfile() {
+      window.location.href = 'profile.html';
+    }
+
+    // Load careers when page loads
+    window.onload = loadCareers;
+  </script>
+</body>
+</html> 

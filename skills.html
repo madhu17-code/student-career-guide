@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Required Skills</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div>
+          <h1 id="career-title">Required Skills</h1>
+          <p>Essential skills you need to master for this career path</p>
+        </div>
+        <div class="profile-icon" onclick="goToProfile()">
+          👤
+        </div>
+      </div>
+    </header>
+
+    <div class="career-info">
+      <div id="career-details" class="career-details">
+        <!-- Career details will be loaded here -->
+      </div>
+    </div>
+
+    <div id="skills-container" class="skills-container">
+      <!-- Skills will be loaded dynamically -->
+    </div>
+
+    <div class="navigation">
+      <a href="career-options.html" class="btn-secondary">Back to Careers</a>
+      <a href="branch-selection.html" class="btn-secondary">Change Branch</a>
+    </div>
+  </div>
+
+  <script>
+    // Career data (same as in career-options.html)
+    const careerData = {
+      cse: [
+        {
+          title: "Software Developer",
+          description: "Build applications and software solutions",
+          skills: ["Programming", "Data Structures & Algorithms", "Web Development", "Database Management", "Version Control"]
+        },
+        {
+          title: "Data Scientist",
+          description: "Analyze data and build ML models",
+          skills: ["Python", "Machine Learning", "Statistics", "Data Visualization", "SQL", "Deep Learning"]
+        },
+        {
+          title: "Web Developer",
+          description: "Create websites and web applications",
+          skills: ["HTML/CSS", "JavaScript", "React/Angular", "Node.js", "REST APIs", "Responsive Design"]
+        },
+        {
+          title: "DevOps Engineer",
+          description: "Manage infrastructure and deployment",
+          skills: ["Linux", "Docker", "Kubernetes", "CI/CD", "Cloud Platforms", "Scripting"]
+        }
+      ],
+      ece: [
+        {
+          title: "Embedded Engineer",
+          description: "Design embedded systems and IoT devices",
+          skills: ["C Programming", "Microcontrollers", "RTOS", "Hardware Design", "PCB Design", "Communication Protocols"]
+        },
+        {
+          title: "VLSI Engineer",
+          description: "Design integrated circuits and chips",
+          skills: ["Verilog", "Digital Design", "Physical Design", "EDA Tools", "Semiconductor Physics", "Layout Design"]
+        },
+        {
+          title: "Communication Engineer",
+          description: "Work on wireless and network systems",
+          skills: ["Signal Processing", "Digital Communication", "Antenna Design", "Network Protocols", "RF Design", "5G/6G"]
+        },
+        {
+          title: "IoT Engineer",
+          description: "Build connected devices and systems",
+          skills: ["Embedded Systems", "Wireless Protocols", "Cloud Integration", "Sensor Networks", "Security", "Data Analytics"]
+        }
+      ],
+      mech: [
+        {
+          title: "Mechanical Design Engineer",
+          description: "Design mechanical systems and components",
+          skills: ["CAD/CAM", "SolidWorks", "Finite Element Analysis", "Material Science", "Manufacturing Processes", "3D Modeling"]
+        },
+        {
+          title: "Robotics Engineer",
+          description: "Design and program robotic systems",
+          skills: ["Robotics", "Control Systems", "Programming", "Electronics", "Sensors", "Automation"]
+        },
+        {
+          title: "Manufacturing Engineer",
+          description: "Optimize production processes",
+          skills: ["Lean Manufacturing", "Six Sigma", "Quality Control", "Process Optimization", "Supply Chain", "Industrial Engineering"]
+        },
+        {
+          title: "Automotive Engineer",
+          description: "Design vehicles and automotive systems",
+          skills: ["Vehicle Dynamics", "Engine Design", "Thermal Systems", "Safety Systems", "Aerodynamics", "Hybrid/Electric Vehicles"]
+        }
+      ],
+      civil: [
+        {
+          title: "Structural Engineer",
+          description: "Design buildings and infrastructure",
+          skills: ["Structural Analysis", "Concrete Design", "Steel Design", "Foundation Engineering", "Seismic Design", "Building Codes"]
+        },
+        {
+          title: "Transportation Engineer",
+          description: "Design roads, bridges, and transportation systems",
+          skills: ["Highway Design", "Traffic Engineering", "Bridge Design", "Transportation Planning", "Pavement Design", "GIS"]
+        },
+        {
+          title: "Environmental Engineer",
+          description: "Address environmental challenges in construction",
+          skills: ["Environmental Impact Assessment", "Water Treatment", "Waste Management", "Sustainability", "Environmental Regulations", "Green Building"]
+        },
+        {
+          title: "Construction Manager",
+          description: "Manage construction projects and teams",
+          skills: ["Project Management", "Cost Estimation", "Scheduling", "Quality Control", "Safety Management", "Contract Management"]
+        }
+      ],
+      eee: [
+        {
+          title: "Power Systems Engineer",
+          description: "Design and maintain electrical power systems",
+          skills: ["Power Generation", "Transmission & Distribution", "Power Electronics", "Renewable Energy", "Grid Systems", "Electrical Safety"]
+        },
+        {
+          title: "Control Systems Engineer",
+          description: "Design automation and control systems",
+          skills: ["Control Theory", "PLC Programming", "SCADA Systems", "PID Controllers", "Industrial Automation", "Instrumentation"]
+        },
+        {
+          title: "Renewable Energy Engineer",
+          description: "Design solar, wind, and other renewable systems",
+          skills: ["Solar Energy", "Wind Energy", "Energy Storage", "Grid Integration", "Energy Policy", "Sustainability"]
+        },
+        {
+          title: "Electrical Design Engineer",
+          description: "Design electrical systems for buildings and industries",
+          skills: ["Electrical Design", "Lighting Systems", "Electrical Codes", "Load Calculations", "Switchgear", "Protection Systems"]
+        }
+      ]
+    };
+
+    function loadSkills() {
+      const selectedBranch = sessionStorage.getItem('selectedBranch');
+      const selectedCareer = sessionStorage.getItem('selectedCareer');
+
+      if (!selectedBranch || selectedCareer === null) {
+        window.location.href = 'branch-selection.html';
+        return;
+      }
+
+      const career = careerData[selectedBranch][parseInt(selectedCareer)];
+      const branchNames = {
+        'cse': 'Computer Science (CSE)',
+        'ece': 'Electronics (ECE)',
+        'mech': 'Mechanical (MECH)',
+        'civil': 'Civil (CIVIL)',
+        'eee': 'Electrical (EEE)'
+      };
+      const branchName = branchNames[selectedBranch];
+
+      // Update page title
+      document.getElementById('career-title').textContent = `${career.title} - Required Skills`;
+
+      // Update career details
+      const careerDetails = document.getElementById('career-details');
+      careerDetails.innerHTML = `
+        <h2>${career.title}</h2>
+        <p class="career-description">${career.description}</p>
+        <p class="branch-info">Branch: ${branchName}</p>
+      `;
+
+      // Load skills
+      const skillsContainer = document.getElementById('skills-container');
+      skillsContainer.innerHTML = '';
+
+      career.skills.forEach((skill, index) => {
+        const skillCard = document.createElement('div');
+        skillCard.className = 'skill-card';
+        skillCard.innerHTML = `
+          <div class="skill-number">${index + 1}</div>
+          <div class="skill-content">
+            <h3>${skill}</h3>
+            <p>Essential skill for ${career.title}</p>
+          </div>
+          <div class="skill-icon">📚</div>
+        `;
+        skillsContainer.appendChild(skillCard);
+      });
+    }
+
+    function goToProfile() {
+      window.location.href = 'profile.html';
+    }
+
+    // Load skills when page loads
+    window.onload = loadSkills;
+  </script>
+</body>
+</html> 

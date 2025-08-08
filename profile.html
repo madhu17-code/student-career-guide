@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div>
+          <h1>My Profile</h1>
+          <p>Your career journey information</p>
+        </div>
+        <div class="profile-icon">👤</div>
+      </div>
+    </header>
+
+    <div class="profile-container">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-info">
+            <h2 id="userEmail">User Email</h2>
+            <p class="profile-status">Active User</p>
+          </div>
+        </div>
+
+        <div class="profile-details">
+          <div class="detail-item">
+            <span class="detail-label">Email:</span>
+            <span id="emailDisplay">Loading...</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Selected Branch:</span>
+            <span id="branchDisplay">Not selected yet</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Selected Career:</span>
+            <span id="careerDisplay">Not selected yet</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Skills to Learn:</span>
+            <span id="skillsDisplay">Not selected yet</span>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <a href="branch-selection.html" class="btn-primary">Continue Journey</a>
+          <a href="index.html" class="btn-secondary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadProfile() {
+      // Get stored data
+      const email = sessionStorage.getItem('userEmail') || 'Not provided';
+      const selectedBranch = sessionStorage.getItem('selectedBranch');
+      const selectedCareer = sessionStorage.getItem('selectedCareer');
+
+      // Update profile display
+      document.getElementById('userEmail').textContent = email;
+      document.getElementById('emailDisplay').textContent = email;
+
+      // Update branch display
+      if (selectedBranch) {
+        const branchNames = {
+          'cse': 'Computer Science (CSE)',
+          'ece': 'Electronics (ECE)',
+          'mech': 'Mechanical (MECH)',
+          'civil': 'Civil (CIVIL)',
+          'eee': 'Electrical (EEE)'
+        };
+        document.getElementById('branchDisplay').textContent = branchNames[selectedBranch] || selectedBranch;
+      }
+
+      // Update career display
+      if (selectedCareer !== null && selectedBranch) {
+        const careerData = {
+          cse: ['Software Developer', 'Data Scientist', 'Web Developer', 'DevOps Engineer'],
+          ece: ['Embedded Engineer', 'VLSI Engineer', 'Communication Engineer', 'IoT Engineer'],
+          mech: ['Mechanical Design Engineer', 'Robotics Engineer', 'Manufacturing Engineer', 'Automotive Engineer'],
+          civil: ['Structural Engineer', 'Transportation Engineer', 'Environmental Engineer', 'Construction Manager'],
+          eee: ['Power Systems Engineer', 'Control Systems Engineer', 'Renewable Energy Engineer', 'Electrical Design Engineer']
+        };
+        
+        const careers = careerData[selectedBranch];
+        if (careers && careers[parseInt(selectedCareer)]) {
+          document.getElementById('careerDisplay').textContent = careers[parseInt(selectedCareer)];
+        }
+      }
+
+      // Update skills display
+      if (selectedCareer !== null && selectedBranch) {
+        const skillsData = {
+          cse: [
+            ['Programming', 'DSA', 'Web Dev', 'Database', 'Version Control'],
+            ['Python', 'ML', 'Statistics', 'Data Viz', 'SQL', 'Deep Learning'],
+            ['HTML/CSS', 'JavaScript', 'React/Angular', 'Node.js', 'REST APIs'],
+            ['Linux', 'Docker', 'Kubernetes', 'CI/CD', 'Cloud', 'Scripting']
+          ],
+          ece: [
+            ['C Programming', 'Microcontrollers', 'RTOS', 'Hardware Design', 'PCB Design'],
+            ['Verilog', 'Digital Design', 'Physical Design', 'EDA Tools', 'Semiconductor Physics'],
+            ['Signal Processing', 'Digital Communication', 'Antenna Design', 'Network Protocols'],
+            ['Embedded Systems', 'Wireless Protocols', 'Cloud Integration', 'Sensor Networks']
+          ],
+          mech: [
+            ['CAD/CAM', 'SolidWorks', 'FEA', 'Material Science', 'Manufacturing'],
+            ['Robotics', 'Control Systems', 'Programming', 'Electronics', 'Sensors'],
+            ['Lean Manufacturing', 'Six Sigma', 'Quality Control', 'Process Optimization'],
+            ['Vehicle Dynamics', 'Engine Design', 'Thermal Systems', 'Safety Systems']
+          ],
+          civil: [
+            ['Structural Analysis', 'Concrete Design', 'Steel Design', 'Foundation Engineering'],
+            ['Highway Design', 'Traffic Engineering', 'Bridge Design', 'Transportation Planning'],
+            ['Environmental Impact Assessment', 'Water Treatment', 'Waste Management', 'Sustainability'],
+            ['Project Management', 'Cost Estimation', 'Scheduling', 'Quality Control']
+          ],
+          eee: [
+            ['Power Generation', 'Transmission & Distribution', 'Power Electronics', 'Renewable Energy'],
+            ['Control Theory', 'PLC Programming', 'SCADA Systems', 'PID Controllers'],
+            ['Solar Energy', 'Wind Energy', 'Energy Storage', 'Grid Integration'],
+            ['Electrical Design', 'Lighting Systems', 'Electrical Codes', 'Load Calculations']
+          ]
+        };
+        
+        const skills = skillsData[selectedBranch];
+        if (skills && skills[parseInt(selectedCareer)]) {
+          document.getElementById('skillsDisplay').textContent = skills[parseInt(selectedCareer)].slice(0, 3).join(', ') + '...';
+        }
+      }
+    }
+
+    // Load profile when page loads
+    window.onload = loadProfile;
+  </script>
+</body>
+</html>

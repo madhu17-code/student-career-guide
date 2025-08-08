@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Your Branch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div>
+          <h1>Select Your Branch</h1>
+          <p>Choose your engineering branch to explore career options</p>
+        </div>
+        <div class="profile-icon" onclick="goToProfile()">
+          👤
+        </div>
+      </div>
+    </header>
+
+    <div class="branch-grid">
+      <div class="branch-card" onclick="selectBranch('cse')">
+        <h2>Computer Science (CSE)</h2>
+        <p>Software Development, Data Science, AI/ML</p>
+        <div class="branch-icon">💻</div>
+      </div>
+
+      <div class="branch-card" onclick="selectBranch('ece')">
+        <h2>Electronics (ECE)</h2>
+        <p>Embedded Systems, VLSI, Communication</p>
+        <div class="branch-icon">🔌</div>
+      </div>
+
+      <div class="branch-card" onclick="selectBranch('mech')">
+        <h2>Mechanical (MECH)</h2>
+        <p>Design, Manufacturing, Robotics</p>
+        <div class="branch-icon">⚙️</div>
+      </div>
+
+      <div class="branch-card" onclick="selectBranch('civil')">
+        <h2>Civil (CIVIL)</h2>
+        <p>Construction, Infrastructure, Design</p>
+        <div class="branch-icon">🏗️</div>
+      </div>
+
+      <div class="branch-card" onclick="selectBranch('eee')">
+        <h2>Electrical (EEE)</h2>
+        <p>Power Systems, Control, Automation</p>
+        <div class="branch-icon">⚡</div>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <a href="login.html" class="btn-secondary">Back to Login</a>
+    </div>
+  </div>
+
+  <script>
+    function selectBranch(branch) {
+      // Store the selected branch in sessionStorage
+      sessionStorage.setItem('selectedBranch', branch);
+      // Redirect to career options page
+      window.location.href = 'career-options.html';
+    }
+
+    function goToProfile() {
+      window.location.href = 'profile.html';
+    }
+  </script>
+</body>
+</html> 
